@@ -155,7 +155,7 @@ class Notes:
             NoteMetadataBatch object
     """
 
-    def __init__(self, paths: Union[Path, list[Path]], recursive: bool = True):
+    def __init__(self, paths: Union[Path, str, list[Union[Path, str]]], recursive: bool = True):
         """Initializes a Notes object.
 
         Add paths to individual notes or to directories containing multiple notes.
@@ -174,7 +174,7 @@ class Notes:
     def __len__(self):
         return len(self.notes)
 
-    def add(self, paths: Union[Path, list[Path]], recursive: bool = True):
+    def add(self, paths: Union[Path, str, list[Union[Path, str]]], recursive: bool = True):
         """Adds new notes to the Notes object.
 
         Args:
@@ -184,14 +184,15 @@ class Notes:
                 When given a path to a directory, whether to add notes
                 from sub-directories too
         """
-        if isinstance(paths, Path):
+        if isinstance(paths, (Path, str)):
             paths = [paths]
-        for pth in paths:
+        for pth_raw in paths:
+            pth = Path(pth_raw)
             assert pth.exists(), f"file or folder doesn't exist: '{pth}'"
             if pth.is_dir():
-                for root, _, fls in os.walk(pth):  # type: ignore
-                    for f_name in fls:  # type: ignore
-                        pth_f: Path = Path(root) / f_name  # type: ignore
+                for root, _, fls in os.walk(pth):
+                    for f_name in fls:
+                        pth_f: Path = Path(root) / f_name
                         if Note._is_md_file(pth_f):
                             self.notes.append(Note(path=pth_f))
                     if not recursive:
