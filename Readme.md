@@ -2,9 +2,9 @@
 
 A python library for modifying [Obsidian](https://obsidian.md/) notes in batch.
 
-See the [full documentation](https://selimrbd.github.io/py-obsidianmd/)
+See the [full documentation](https://yannikde.github.io/py-obsidianmd/)
 
-:warning: **Consider backing up your vault** before using the library, to avoid any risk of data loss. You can test the library on this [example vault](https://github.com/selimrbd/example-vault)
+:warning: **Consider backing up your vault** before using the library, to avoid any risk of data loss. You can test the library on this [example vault](https://github.com/yannikde/example-vault)
 
 
 
@@ -66,11 +66,3 @@ Contributions are welcome ! Different ways you can contribute:
 - **Submit a pull request** to solve an open issue
 
 For more details, see the [contribution guidelines](CONTRIBUTING.md).
-
-## Support
-
-If you found this library useful and wish to support it's development, you can do so using the links below (paypal or Ko-fi). Thanks a bunch !
-
-<a href="https://www.paypal.com/donate/?hosted_button_id=R5NYTS46CQMSS"><img src="./docs/docs/assets/donate-paypal.png" width="150" height="100" /></a>
-<br>
-<a href="https://ko-fi.com/selimrbd"><img src="./docs/docs/assets/donate-kofi.png" width="200" height="50" /></a>

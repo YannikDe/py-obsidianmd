@@ -2,7 +2,7 @@
 
 ## Example Vault
 
-To try out the library, you can use [this example vault](https://github.com/selimrbd/example-vault) containing book and movie reviews.
+To try out the library, you can use [this example vault](https://github.com/yannikde/example-vault) containing book and movie reviews.
 
 ## Setup
 
