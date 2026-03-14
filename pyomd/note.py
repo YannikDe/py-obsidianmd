@@ -138,6 +138,31 @@ class Note:
         with open(p, "w", encoding="utf-8") as f:
             f.write(self.content)
 
+    def get_tags(self, meta_type: MetadataType = MetadataType.ALL, sort: bool = True) -> Union[list[str], set[str]]:
+        """Returns the tags of the note.
+
+        Args:
+            meta_type:
+                Where to look for tags (frontmatter, inline, or both).
+                Defaults to MetadataType.ALL.
+            sort:
+                Whether to return a sorted list (True) or a set (False).
+                Defaults to True.
+
+        Returns:
+            A sorted list or a set of unique tags.
+        """
+        tags = self.metadata.get("tags", meta_type=meta_type)
+        if tags is None:
+            return [] if sort else set()
+
+        # Clean tags: strip leading '#' and normalize whitespace
+        unique_tags = {t.strip().lstrip('#') for t in tags if t.strip()}
+        
+        if sort:
+            return sorted(list(unique_tags), key=str.lower)
+        return unique_tags
+
     @staticmethod
     def _is_md_file(path: Path):
         exist = path.exists()
@@ -267,6 +292,29 @@ class Notes:
                 inline_tml=inline_tml,
                 write=write,
             )
+
+    def get_tags(self, meta_type: MetadataType = MetadataType.ALL, sort: bool = True) -> Union[list[str], set[str]]:
+        """Returns a set of all tags present in the notes.
+
+        Args:
+            meta_type:
+                Where to look for tags (frontmatter, inline, or both).
+                Defaults to MetadataType.ALL.
+            sort:
+                Whether to return a sorted list (True) or a set (False).
+                Defaults to True.
+
+        Returns:
+            A sorted list or a set of unique tags.
+        """
+        all_tags: set[str] = set()
+        for note in self.notes:
+            # Get raw tags from note (no internal sorting here to be efficient)
+            all_tags.update(note.get_tags(meta_type=meta_type, sort=False))
+        
+        if sort:
+            return sorted(list(all_tags), key=str.lower)
+        return all_tags
 
     def write(self):
         """Writes the note's content to disk.

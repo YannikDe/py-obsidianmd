@@ -750,7 +750,7 @@ class NoteMetadata:
             return get_fm
         if meta_type == MetadataType.INLINE:
             return get_il
-        if meta_type is None:
+        if meta_type is None or meta_type == MetadataType.ALL:
             if (get_fm is None) and (get_il is None):
                 return None
             if get_fm is None:
